@@ -133,7 +133,7 @@ def generate_sales_dataset(
     item_elasticity = rng.uniform(1.1, 1.9, size=n_items)
 
     # День недели: 0 - понедельник, 6 - воскресенье.
-    day_of_week = grid["date"].dt.dayofweek.to_numpy(dtype=np.int64)
+    day_of_week = grid["date"].dt.day_of_week.to_numpy(dtype=np.int64)
 
     # Множители спроса по дням недели.
     # В пятницу, субботу и воскресенье продажи выше.
@@ -303,7 +303,7 @@ def add_time_features(
     ).reset_index(drop=True)
 
     # Календарные признаки зависят только от даты и не используют продажи.
-    data["day_of_week"] = data["date"].dt.dayofweek.astype(np.int64)
+    data["day_of_week"] = data["date"].dt.day_of_week.astype(np.int64)
     data["is_weekend"] = (data["day_of_week"] >= 5).astype(np.int64)
     data["month"] = data["date"].dt.month.astype(np.int64)
 
