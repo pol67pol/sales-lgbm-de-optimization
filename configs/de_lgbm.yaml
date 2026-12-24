@@ -1,0 +1,70 @@
+# Пути заданы относительно корня проекта.
+paths:
+  data_path: data/sales_data.csv
+  artifacts_dir: artifacts
+  plot_path: artifacts/convergence.png
+  log_path: artifacts/run.log
+
+# Параметры генерации датасета и хронологического разбиения.
+dataset:
+  seed: 42
+  train_size: 0.8
+
+# Временная кросс-валидация внутри обучающей части.
+evaluation:
+  cv_splits: 3
+
+# Неизменяемые параметры LightGBM.
+fixed_params:
+  n_estimators: 100
+  random_state: 42
+  verbose: -1
+
+# Пространство поиска гиперпараметров для дифференциальной эволюции.
+# low и high задают нижнюю и верхнюю границы [L, U].
+# type: int означает, что после декодирования значение округляется до целого.
+search_space:
+  num_leaves:
+    type: int
+    low: 15
+    high: 127
+  learning_rate:
+    type: float
+    low: 0.01
+    high: 0.30
+  min_child_samples:
+    type: int
+    low: 5
+    high: 80
+  max_depth:
+    type: int
+    low: 3
+    high: 12
+
+# Параметры дифференциальной эволюции DE/rand/1/bin.
+de:
+  pop_size: 10
+  F: 0.6
+  CR: 0.8
+  max_iter: 10
+  seed: 42
+
+# Настройки GridSearchCV.
+grid:
+  n_jobs: 1
+  param_grid:
+    num_leaves: [15, 31, 63]
+    learning_rate: [0.05, 0.10]
+    min_child_samples: [10, 30]
+    max_depth: [4, 8, 12]
+
+# Настройки RandomizedSearchCV.
+random:
+  n_iter: 15
+  random_state: 42
+  n_jobs: 1
+  param_distributions:
+    num_leaves: [15, 23, 31, 47, 63, 95, 127]
+    learning_rate: [0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20, 0.30]
+    min_child_samples: [5, 10, 15, 20, 30, 40, 60, 80]
+    max_depth: [3, 4, 5, 6, 8, 10, 12]
