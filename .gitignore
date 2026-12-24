@@ -1,0 +1,24 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+
+# Служебный кэш Python и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Кэш pytest
+.pytest_cache/
+
+# Настройки редактора VS Code
+.vscode/
+
+# Служебные файлы операционных систем
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Возможные артефакты сборки Python-пакетов
+build/
+dist/
+*.egg-info/
